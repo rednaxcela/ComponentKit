@@ -25,6 +25,7 @@ import com.example.componentkit.ui.components.KitCard
 import com.example.componentkit.ui.components.KitTextField
 import com.example.componentkit.ui.components.Status
 import com.example.componentkit.ui.components.StatusChip
+import com.example.componentkit.ui.components.KitSearchBar
 
 @Composable
 fun ComponentShowcaseScreen(
@@ -35,6 +36,7 @@ fun ComponentShowcaseScreen(
     var name by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
+    var query by rememberSaveable { mutableStateOf("") }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     Scaffold(modifier = modifier) { padding ->
@@ -62,6 +64,8 @@ fun ComponentShowcaseScreen(
                 label = "Your name",
                 errorMessage = if (name.length > 20) "Maximum 20 characters" else null
             )
+
+            KitSearchBar(value = query, onValueChange = { query = it })
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 KitButton("Next status", onClick = {
